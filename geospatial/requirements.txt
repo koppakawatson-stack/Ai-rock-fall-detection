@@ -1,0 +1,59 @@
+# GeoShield – Geospatial Intelligence & Data Acquisition
+# Python 3.9+ required
+#
+# ── INSTALLATION ──────────────────────────────────────────────────────────────
+# Simple install (most packages):
+#   pip install -r requirements.txt
+#
+# Windows users — GDAL, rasterio, and fiona can be tricky via pip.
+# Recommended approach (pick ONE):
+#
+#   A) Conda (easiest):
+#      conda install -c conda-forge rasterio fiona geopandas gdal earthengine-api
+#      pip install fastapi uvicorn[standard] sse-starlette earthengine-api
+#
+#   B) Pre-built wheels (Christoph Gohlke):
+#      pip install rasterio --find-links https://github.com/cgohlke/geospatial-wheels/releases
+#
+#   C) OSGeo4W (Windows native, most reliable):
+#      https://trac.osgeo.org/osgeo4w/
+
+# ── Core API Framework ──────────────────────────────────────────────────────
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.1
+python-multipart>=0.0.9
+httpx>=0.27.0
+sse-starlette>=2.1.0
+
+# ── Google Earth Engine ─────────────────────────────────────────────────────
+earthengine-api>=0.1.390
+
+# ── Geospatial / Raster Processing ─────────────────────────────────────────
+# NOTE: rasterio, geopandas, fiona may need conda or wheel on Windows
+rasterio>=1.3.0
+geopandas>=0.14.0
+pyproj>=3.6.0
+shapely>=2.0.0
+fiona>=1.9.0
+# richdem – optional, heavy C++ build; terrain_processing.py uses pure numpy fallbacks
+# richdem>=2.3.0
+
+# ── Scientific Computing ────────────────────────────────────────────────────
+numpy>=1.26.0
+scipy>=1.13.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+scikit-image>=0.22.0
+
+# ── Image Processing ────────────────────────────────────────────────────────
+Pillow>=10.3.0
+matplotlib>=3.9.0
+opencv-python>=4.10.0.82
+
+# ── HTTP / Async ────────────────────────────────────────────────────────────
+requests>=2.32.0
+aiofiles>=23.2.1
+
+# ── Utilities ───────────────────────────────────────────────────────────────
+python-dotenv>=1.0.1
+tqdm>=4.66.0
